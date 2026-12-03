@@ -7,24 +7,25 @@
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#0d211b;--card:#0a0f1e;--line:#1b2440;--green:#7cf08a;--mono:ui-monospace,"D2Coding","Consolas","SFMono-Regular",Menlo,monospace}
 html,body{height:100%;margin:0;background:var(--card);color:#dfe8e4;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow:hidden}
-.wrap{position:fixed;inset:0;display:flex;flex-direction:column}
+.wrap{position:fixed;top:0;right:0;bottom:0;left:0;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+:root{--fs:11.5px;--fs:clamp(11.5px,1.45vmin,26px)}
 .card{position:relative;flex:1;min-height:0;width:100%;background:var(--card);overflow:hidden;display:flex;flex-direction:column}
 .stage{position:relative;width:100%;flex:1;min-height:0}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hud{position:absolute;left:14px;top:12px;font:11px/1.45 var(--mono);color:#7d8aa6;pointer-events:none}
-.hud b{display:block;color:#fff;font-size:15px;margin-bottom:4px;letter-spacing:.3px}
-.timer{position:absolute;right:14px;top:14px;font:11px var(--mono);color:#7d8aa6}
+.hud{position:absolute;left:14px;top:12px;font:calc(var(--fs)*.95)/1.45 var(--mono);color:#7d8aa6;pointer-events:none}
+.hud b{display:block;color:#fff;font-size:calc(var(--fs)*1.3);margin-bottom:4px;letter-spacing:.3px}
+.timer{position:absolute;right:14px;top:14px;font:calc(var(--fs)*.95) var(--mono);color:#7d8aa6}
 .timer i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff9f43;margin-right:5px;animation:blink 1.2s infinite}
 
 
-.editor{flex:none;height:clamp(150px,27dvh,260px);border-top:1px solid var(--line);background:#0c1324;display:flex;flex-direction:column}
-.tabbar{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;font:11px var(--mono);color:#c6d0e6;border-bottom:1px solid var(--line)}
+.editor{-webkit-flex:none;flex:none;height:27vh;min-height:150px;border-top:1px solid var(--line);background:#0c1324;display:flex;flex-direction:column}
+.tabbar{display:flex;justify-content:space-between;align-items:center;padding:.7em 14px;font:calc(var(--fs)*.95) var(--mono);-webkit-flex:none;flex:none;color:#c6d0e6;border-bottom:1px solid var(--line)}
 .tabbar span:last-child{color:#7d8aa6}
 .tabbar i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff9f43;margin-right:6px}
-.code{flex:1;overflow:hidden;font:11.5px/1.62 var(--mono);position:relative;-webkit-mask-image:linear-gradient(transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 14%,#000 86%,transparent 100%)}
+.code{-webkit-flex:1 1 auto;flex:1 1 auto;min-height:80px;overflow:hidden;font:var(--fs)/1.62 var(--mono);position:relative;-webkit-mask-image:linear-gradient(transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 14%,#000 86%,transparent 100%)}
 .track{position:absolute;left:0;right:0;top:0;will-change:transform}
 .ln{display:flex;white-space:pre;padding-right:10px}
-.ln .n{width:42px;flex:none;text-align:right;padding-right:12px;color:#3b4766}
+.ln .n{width:3.7em;flex:none;text-align:right;padding-right:12px;color:#3b4766}
 .ln.cur{background:rgba(255,255,255,.045);box-shadow:inset 3px 0 0 #ff9f43}
 .ln.cur .n{color:#c6d0e6}
 .k{color:#c792ea}.s{color:#f7c66b}.c{color:#56607e;font-style:italic}.f{color:#82aaff}.v{color:#e6edf7}.num{color:#f78c6c}
@@ -33,7 +34,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 
 .btn{border:1px solid #2c4a3f;background:#10241e;color:#e8f3ee;border-radius:10px;padding:8px 14px;font-weight:600;font-size:13px;cursor:pointer;text-decoration:none}
 .btn.primary{background:#e63946;border-color:#e63946;color:#fff}
-.logos{display:block;width:100%;height:clamp(30px,5.5dvh,56px);object-fit:contain;background:#fff;flex:none}
+.logos{display:block;width:100%;height:5.5vh;min-height:30px;max-height:110px;object-fit:contain;background:#fff;flex:none}
 @keyframes blink{50%{opacity:0}}
 @keyframes qrglow{50%{box-shadow:0 0 0 3px rgba(124,240,138,.25),0 0 18px rgba(124,240,138,.55)}}
 
@@ -63,7 +64,7 @@ let W,H,DPR,cols,rows,cw,ch;
 const GREET=['루돌프 에이전트의','크리스마스'];
 function resize(){DPR=Math.min(2,devicePixelRatio||1);const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
   cw=Math.max(5.2,Math.min(W,H*0.85)/68);ch=cw*1.45;cols=Math.floor(W/cw);rows=Math.floor(H/ch);}
-new ResizeObserver(()=>resize()).observe(cv);resize();
+if(window.ResizeObserver){new ResizeObserver(()=>resize()).observe(cv);}else{addEventListener('resize',resize);}resize();
 
 // ---- build 3D tree points ----
 const LETTERS='RUDOLPHAGENTXMAS{}<>/=;*+01';
