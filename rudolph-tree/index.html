@@ -231,7 +231,7 @@ for(let rep=0;rep<2;rep++) L.forEach(([type,src],i)=>{const body=type==='c'?`<c>
 track.innerHTML=html;
 const rowsEl=[...track.children];
 let off=0,lastT=performance.now(),curIdx=-1;
-const SPEED=16; // px per second
+const SPEED=24; // px per second
 function scrollLoop(now){
   const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
   const lh=rowsEl[0].offsetHeight, loopH=lh*L.length;
